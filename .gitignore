@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+output/
+temp/
+
+# Secrets and private material
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+private/
+credentials/
+
+# Potentially unsafe or sensitive files
+*.pst
+*.ost
+*.mbox
+*.pcap
+*.pcapng
+*.exe
+*.dll
+*.docm
+*.xlsm
+*.js
+*.vbs
+*.ps1
+*.bat
+*.scr
+
+# Generated report exports
+report/*.docx
+report/*.pdf
