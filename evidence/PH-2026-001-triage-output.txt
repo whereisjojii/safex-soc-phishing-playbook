@@ -21,17 +21,12 @@ URLs (1)
 ------------------------------------------------------------------------
 - https://safex-payroll-login.example.invalid/office365/verify-account
 
-Domains (9)
+Domains (4)
 ------------------------------------------------------------------------
 - account-verification.invalid
-- header.from
-- mail.safexsolutions.example
-- mail.secure-payroll.invalid
 - safex-payroll-login.example.invalid
 - safex-payroll.example
 - safexsolutions.example
-- secure-payroll.invalid
-- smtp.mailfrom
 
 IP Addresses (1)
 ------------------------------------------------------------------------

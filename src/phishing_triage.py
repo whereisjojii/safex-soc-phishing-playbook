@@ -503,13 +503,13 @@ def analyse_email(path: Path) -> AnalysisResult:
         f"{name}: {value}" for name, value in message.items()
     )
 
-    analysis_texts = text_parts + [header_text]
+    analysis_texts = text_parts
 
     urls = extract_urls(text_parts)
 
     all_addresses = from_addresses + reply_to_addresses + recipients
     domains = extract_domains(analysis_texts, urls, all_addresses)
-    ips = extract_ips(analysis_texts)
+    ips = extract_ips([header_text] + text_parts)
 
     auth_headers, spf, dkim, dmarc = extract_authentication(message)
     attachments = extract_attachments(message)

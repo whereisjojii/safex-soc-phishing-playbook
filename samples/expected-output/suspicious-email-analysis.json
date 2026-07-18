@@ -27,14 +27,9 @@
   ],
   "domains": [
     "account-verification.invalid",
-    "header.from",
-    "mail.safexsolutions.example",
-    "mail.secure-payroll.invalid",
     "safex-payroll-login.example.invalid",
     "safex-payroll.example",
-    "safexsolutions.example",
-    "secure-payroll.invalid",
-    "smtp.mailfrom"
+    "safexsolutions.example"
   ],
   "ip_addresses": [
     "198.51.100.45"

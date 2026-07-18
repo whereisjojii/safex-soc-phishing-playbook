@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.9, pytest-8.4.2, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/kali/Documents/SafeX-Task-2/safex-soc-phishing-playbook
+plugins: anyio-4.11.0, typeguard-4.4.4
+collecting ... collected 18 items
+
+tests/test_phishing_triage.py::test_sample_email_exists PASSED           [  5%]
+tests/test_phishing_triage.py::test_extracts_core_headers PASSED         [ 11%]
+tests/test_phishing_triage.py::test_extracts_authentication_results PASSED [ 16%]
+tests/test_phishing_triage.py::test_extracts_url_and_ip PASSED           [ 22%]
+tests/test_phishing_triage.py::test_domain_extraction_is_clean PASSED    [ 27%]
+tests/test_phishing_triage.py::test_extracts_attachment_and_hash PASSED  [ 33%]
+tests/test_phishing_triage.py::test_assigns_critical_risk PASSED         [ 38%]
+tests/test_phishing_triage.py::test_severity_thresholds[0-Informational] PASSED [ 44%]
+tests/test_phishing_triage.py::test_severity_thresholds[19-Informational] PASSED [ 50%]
+tests/test_phishing_triage.py::test_severity_thresholds[20-Low] PASSED   [ 55%]
+tests/test_phishing_triage.py::test_severity_thresholds[39-Low] PASSED   [ 61%]
+tests/test_phishing_triage.py::test_severity_thresholds[40-Medium] PASSED [ 66%]
+tests/test_phishing_triage.py::test_severity_thresholds[59-Medium] PASSED [ 72%]
+tests/test_phishing_triage.py::test_severity_thresholds[60-High] PASSED  [ 77%]
+tests/test_phishing_triage.py::test_severity_thresholds[79-High] PASSED  [ 83%]
+tests/test_phishing_triage.py::test_severity_thresholds[80-Critical] PASSED [ 88%]
+tests/test_phishing_triage.py::test_severity_thresholds[100-Critical] PASSED [ 94%]
+tests/test_phishing_triage.py::test_missing_file_raises_error PASSED     [100%]
+
+============================== 18 passed in 0.07s ==============================
