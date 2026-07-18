@@ -449,46 +449,201 @@ Use the format:
 
 ```text
 PH-YYYY-NNN
+```
 
 ---
 
-# 13. Email Validation and Header Analysis
+# 13. Email Analysis
 
-## 13.1 Objective
+The analyst must work on a copy of the preserved `.eml` file and record:
 
-The purpose of this phase is to determine whether the reported message is:
+- From, Reply-To, Return-Path, Message-ID and recipients;
+- SPF, DKIM and DMARC results;
+- Received-header routing;
+- URLs, domains and IP addresses;
+- attachment names, types, sizes and SHA-256 hashes.
 
-- benign;
-- unwanted but non-malicious;
-- suspicious;
-- confirmed phishing;
-- part of a wider compromise.
+A failed authentication result increases suspicion but does not independently
+prove maliciousness. A successful result does not prove safety because a
+legitimate account or service may be compromised.
 
-The analyst must evaluate the complete message rather than relying on one
-indicator.
-
-A failed SPF, DKIM, or DMARC result increases suspicion but does not by itself
-prove that a message is malicious.
-
-Similarly, successful email authentication does not prove that a message is
-safe because a legitimate sender account or domain may be compromised.
+Suspicious links must not be opened directly, and suspicious attachments must
+not be executed.
 
 ---
 
-## PH-ANL-01 — Create a Working Copy
+# 14. Passive OSINT
 
-**Owner:** Tier 1 SOC Analyst  
-**Input:** Preserved original `.eml` evidence
+## WHOIS
 
-**Action:**
+Review the suspicious domain's:
 
-1. Confirm the original evidence hash.
-2. Copy the original `.eml` file into the working-evidence directory.
-3. Perform analysis only on the working copy.
-4. Record the working-copy path in the incident ticket.
-
-Example:
+- registrar;
+- creation and expiry dates;
+- nameservers;
+- status;
+- DNSSEC information.
 
 ```bash
-cp evidence/original/PH-2026-001_original-message_20260719T120000Z.eml \
-   evidence/working/PH-2026-001_analysis-copy.eml
+whois suspicious-domain.example
+```
+---
+
+# 15. User Interaction and Scope
+
+Ask whether the user:
+
+- opened the email;
+- clicked a link;
+- scanned a QR code;
+- downloaded or opened an attachment;
+- entered credentials;
+- approved MFA;
+- submitted payment or sensitive information.
+
+Identify:
+
+- all recipients;
+- interacting users;
+- affected mailboxes;
+- affected endpoints;
+- privileged or executive accounts;
+- affected business units.
+
+Unknown interaction must not be treated as no interaction.
+
+---
+
+# 16. Risk and Severity
+
+| Indicator | Score |
+|---|---:|
+| From and Reply-To mismatch | +15 |
+| SPF failure | +10 |
+| DKIM failure or absence | +5 to +10 |
+| DMARC failure | +15 |
+| URL present | +10 |
+| URL domain differs from sender | +10 |
+| High-risk attachment | +25 |
+| Urgent or financial language | +10 |
+| Credential-related language | +20 |
+
+| Score | Severity |
+|---:|---|
+| 0–19 | Informational |
+| 20–39 | Low |
+| 40–59 | Medium |
+| 60–79 | High |
+| 80+ | Critical |
+
+The score supports analyst judgment and does not replace it.
+
+---
+
+# 17. Containment
+
+## No User Interaction
+
+- remove matching emails;
+- identify all recipients;
+- block confirmed indicators where approved;
+- monitor for recurrence.
+
+## Link Clicked
+
+- review DNS and proxy logs;
+- check downloads;
+- review identity activity;
+- block confirmed malicious URLs and domains.
+
+## Credentials Entered or MFA Approved
+
+- reset the password;
+- revoke active sessions;
+- review MFA methods;
+- review inbox and forwarding rules;
+- review OAuth grants;
+- investigate recent logins;
+- search for internal phishing sent by the account.
+
+## Attachment Opened
+
+- escalate to EDR;
+- isolate the endpoint where justified;
+- preserve process and network telemetry;
+- search for persistence and related indicators.
+
+## Financial Fraud or BEC
+
+- contact finance through a trusted channel;
+- suspend the transaction where possible;
+- preserve the full conversation;
+- escalate to management immediately.
+
+---
+
+# 18. Eradication and Recovery
+
+Eradication may include:
+
+- deleting malicious messages and files;
+- removing persistence;
+- deleting unauthorized mailbox rules;
+- revoking malicious OAuth access;
+- terminating compromised sessions;
+- updating email and endpoint detections.
+
+Recovery is complete when:
+
+- malicious messages are removed;
+- affected accounts are secured;
+- sessions are revoked;
+- MFA and mailbox rules are reviewed;
+- endpoints are cleared by the authorized team;
+- legitimate email flow remains operational;
+- monitoring shows no continuing malicious activity.
+
+---
+
+# 19. Closure and Post-Incident Review
+
+The case may close only when:
+
+- classification and final severity are documented;
+- user interaction and scope are recorded;
+- containment and recovery are complete;
+- evidence is stored;
+- affected users are notified;
+- follow-up actions have owners and deadlines.
+
+The post-incident review must document:
+
+- what worked;
+- what failed;
+- detection and control gaps;
+- time to acknowledge, triage, and contain;
+- affected recipients and interacting users;
+- required playbook and awareness improvements.
+
+---
+
+# 20. Final Workflow
+
+```text
+Alert received
+      |
+Create case and preserve original email
+      |
+Analyze headers, URLs, and attachments
+      |
+Perform passive OSINT
+      |
+Validate user interaction and scope
+      |
+Assign severity
+      |
+Contain email, account, endpoint, or financial risk
+      |
+Eradicate and validate recovery
+      |
+Close incident and record lessons learned
