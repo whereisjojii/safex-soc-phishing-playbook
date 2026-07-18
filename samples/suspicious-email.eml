@@ -1,0 +1,47 @@
+Return-Path: <bounce@secure-payroll.invalid>
+Received: from mail.secure-payroll.invalid (198.51.100.45)
+    by mail.safexsolutions.example with ESMTP;
+    Sun, 19 Jul 2026 10:30:00 +0000
+Authentication-Results: mail.safexsolutions.example;
+    spf=fail smtp.mailfrom=secure-payroll.invalid;
+    dkim=none;
+    dmarc=fail header.from=safex-payroll.example
+From: SafeX Human Resources <hr@safex-payroll.example>
+Reply-To: payroll-support@account-verification.invalid
+To: employee@safexsolutions.example
+Subject: URGENT: Payroll account verification required
+Date: Sun, 19 Jul 2026 10:29:00 +0000
+Message-ID: <20260719102900.48291@secure-payroll.invalid>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="SAFEX-BOUNDARY"
+
+--SAFEX-BOUNDARY
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Your SafeX payroll account has been temporarily suspended.
+
+You must verify your account immediately to prevent salary processing delays.
+
+Login now using the Microsoft 365 verification page:
+
+https://safex-payroll-login.example.invalid/office365/verify-account
+
+You must sign in and confirm your password before the end of the day.
+
+This is a fictional SafeX training sample. It contains no real malware,
+credentials, or malicious infrastructure.
+
+SafeX Human Resources
+
+--SAFEX-BOUNDARY
+Content-Type: text/plain; name="Payroll-Instructions.txt"
+Content-Disposition: attachment; filename="Payroll-Instructions.txt"
+Content-Transfer-Encoding: base64
+
+VGhpcyBpcyBhIGhhcm1sZXNzIFNhZmVYIHRyYWluaW5nIGF0dGFjaG1lbnQuCkl0IGNvbnRh
+aW5zIG5vIG1hbHdhcmUsIGNyZWRlbnRpYWxzLCBvciBtYWxpY2lvdXMgY29kZS4K
+
+--SAFEX-BOUNDARY--
