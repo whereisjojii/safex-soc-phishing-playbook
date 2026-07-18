@@ -129,3 +129,27 @@ The document defines:
 
 The integration matrix remains provisional until the other Group 14 module
 assignments are confirmed.
+
+## Threat Model Completed
+
+The initial phishing threat model was completed in:
+
+`docs/03-threat-model.md`
+
+The document defines:
+
+- Protected assets
+- Threat actors
+- Entry points
+- Trust boundaries
+- Ten phishing scenarios
+- Email, URL, attachment, identity, and endpoint indicators
+- Required data sources
+- Assumed controls
+- Risk factors
+- Severity guidance
+- Response dependencies
+- Current limitations
+- A high-level attack-path workflow
+
+The threat model will guide the main analyst playbook and demonstration.
