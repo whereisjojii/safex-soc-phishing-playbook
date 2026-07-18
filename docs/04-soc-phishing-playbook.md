@@ -449,3 +449,46 @@ Use the format:
 
 ```text
 PH-YYYY-NNN
+
+---
+
+# 13. Email Validation and Header Analysis
+
+## 13.1 Objective
+
+The purpose of this phase is to determine whether the reported message is:
+
+- benign;
+- unwanted but non-malicious;
+- suspicious;
+- confirmed phishing;
+- part of a wider compromise.
+
+The analyst must evaluate the complete message rather than relying on one
+indicator.
+
+A failed SPF, DKIM, or DMARC result increases suspicion but does not by itself
+prove that a message is malicious.
+
+Similarly, successful email authentication does not prove that a message is
+safe because a legitimate sender account or domain may be compromised.
+
+---
+
+## PH-ANL-01 — Create a Working Copy
+
+**Owner:** Tier 1 SOC Analyst  
+**Input:** Preserved original `.eml` evidence
+
+**Action:**
+
+1. Confirm the original evidence hash.
+2. Copy the original `.eml` file into the working-evidence directory.
+3. Perform analysis only on the working copy.
+4. Record the working-copy path in the incident ticket.
+
+Example:
+
+```bash
+cp evidence/original/PH-2026-001_original-message_20260719T120000Z.eml \
+   evidence/working/PH-2026-001_analysis-copy.eml
