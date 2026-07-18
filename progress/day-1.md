@@ -72,3 +72,32 @@ matrix and avoid duplicated work.
 2. Complete the reference gap analysis.
 3. Finalize the SafeX project scope.
 4. Confirm the other Group 14 module assignments.
+
+## Reference Review Completed
+
+The SOCFortress IRP-Phishing playbook was reviewed in full.
+
+The review covered:
+
+- preparation;
+- detection;
+- analysis;
+- containment and eradication;
+- recovery;
+- post-incident activity;
+- workflow diagrams;
+- IOC validation;
+- enterprise searches;
+- user-awareness recommendations.
+
+A formal reference gap analysis was created in:
+
+`docs/02-reference-gap-analysis.md`
+
+The review found that the reference provides a useful high-level structure but
+does not fully satisfy the SafeX requirements for detailed procedures, passive
+OSINT, source code, testing, evidence handling, Group 14 integration, progress
+reporting, and video demonstration.
+
+No licence file was located, so upstream text and diagrams will not be copied
+or redistributed.
