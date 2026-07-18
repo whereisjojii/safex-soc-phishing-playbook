@@ -101,3 +101,31 @@ reporting, and video demonstration.
 
 No licence file was located, so upstream text and diagrams will not be copied
 or redistributed.
+
+## Project Scope Completed
+
+The formal SafeX project scope was completed in:
+
+`docs/01-project-scope.md`
+
+The document defines:
+
+- incident type;
+- objectives;
+- deliverables;
+- in-scope activities;
+- out-of-scope activities;
+- ethical boundaries;
+- intended audience;
+- roles;
+- module inputs and outputs;
+- Group 14 integration interfaces;
+- assumptions;
+- constraints;
+- acceptance criteria;
+- definition of done;
+- project risks;
+- remaining dependencies.
+
+The integration matrix remains provisional until the other Group 14 module
+assignments are confirmed.
