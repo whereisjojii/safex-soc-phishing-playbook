@@ -1,0 +1,57 @@
+========================================================================
+SafeX Phishing Triage Report
+========================================================================
+File:             samples/suspicious-email.eml
+File SHA-256:     e3a3682ec148ea876aa8f1f0f2f841f98a35d46e8477573166f414aba0bca38d
+Subject:          URGENT: Payroll account verification required
+From:             SafeX Human Resources <hr@safex-payroll.example>
+Reply-To:         payroll-support@account-verification.invalid
+Return-Path:      <bounce@secure-payroll.invalid>
+Message-ID:       <20260719102900.48291@secure-payroll.invalid>
+Date:             Sun, 19 Jul 2026 10:29:00 +0000
+Recipients:       employee@safexsolutions.example
+
+Authentication
+------------------------------------------------------------------------
+SPF:              fail
+DKIM:             none
+DMARC:            fail
+
+URLs (1)
+------------------------------------------------------------------------
+- https://safex-payroll-login.example.invalid/office365/verify-account
+
+Domains (4)
+------------------------------------------------------------------------
+- account-verification.invalid
+- safex-payroll-login.example.invalid
+- safex-payroll.example
+- safexsolutions.example
+
+IP Addresses (1)
+------------------------------------------------------------------------
+- 198.51.100.45
+
+Attachments (1)
+------------------------------------------------------------------------
+- Payroll-Instructions.txt | text/plain | 102 bytes | SHA-256: c3fed64417b7b5089c93dbdee65c9fb3f906467c58dd05d321fa7b37b8ba5236 | High risk: False
+
+Risk Indicators
+------------------------------------------------------------------------
+- From and Reply-To domains differ: safex-payroll.example vs account-verification.invalid
+- SPF failed
+- DKIM signature unavailable
+- DMARC failed
+- Message contains 1 URL(s)
+- URL domain differs from sender domain
+- Message contains 1 attachment(s)
+- Urgency or financial language detected: immediately, login now, payroll, verify your account
+- Credential-related language detected: login, microsoft 365, sign in
+
+========================================================================
+Risk Score:        100
+Severity:          Critical
+Recommendation:    Initiate urgent incident response, identity review, and endpoint escalation.
+========================================================================
+
+JSON report written to: samples/expected-output/suspicious-email-analysis.json
